@@ -1,0 +1,113 @@
+{
+  "raw_total_valid_images": 3670,
+  "total_valid_images": 3666,
+  "total_corrupted_images": 0,
+  "corrupted_files": [],
+  "non_image_files_ignored": [],
+  "raw_class_distribution": {
+    "daisy": 633,
+    "dandelion": 898,
+    "roses": 641,
+    "sunflowers": 699,
+    "tulips": 799
+  },
+  "class_distribution": {
+    "daisy": 633,
+    "dandelion": 898,
+    "roses": 640,
+    "sunflowers": 697,
+    "tulips": 798
+  },
+  "unique_sha256_count": 3666,
+  "remaining_duplicate_hashes_count": 0,
+  "exact_duplicate_groups_count": 3,
+  "exact_duplicate_extra_files": 3,
+  "cross_class_duplicates_count": 1,
+  "exact_duplicate_groups": [
+    {
+      "sha256": "6784c09ff4eeec0e0ac148cdc74682f99c424ac89d85321d95161e20da9204e9",
+      "count": 2,
+      "files": [
+        {
+          "relative_path": "data/raw/flower_photos/roses/15922772266_1167a06620.jpg",
+          "label": "roses"
+        },
+        {
+          "relative_path": "data/raw/flower_photos/tulips/15922772266_1167a06620.jpg",
+          "label": "tulips"
+        }
+      ]
+    },
+    {
+      "sha256": "1235dc340983196227bcd84cdd1d598b97348373dc96b60871d16a63b9b30d5f",
+      "count": 2,
+      "files": [
+        {
+          "relative_path": "data/raw/flower_photos/sunflowers/14889392928_9742aed45b_m.jpg",
+          "label": "sunflowers"
+        },
+        {
+          "relative_path": "data/raw/flower_photos/sunflowers/15066430311_fb57fa92b0_m.jpg",
+          "label": "sunflowers"
+        }
+      ]
+    },
+    {
+      "sha256": "65ea2fd6f038f541bea6e28f077e666c755b81441ee6e2224191fc48f69b8d21",
+      "count": 2,
+      "files": [
+        {
+          "relative_path": "data/raw/flower_photos/sunflowers/15069459615_7e0fd61914_n.jpg",
+          "label": "sunflowers"
+        },
+        {
+          "relative_path": "data/raw/flower_photos/sunflowers/15072973261_73e2912ef2_n.jpg",
+          "label": "sunflowers"
+        }
+      ]
+    }
+  ],
+  "deduplication": {
+    "enabled": true,
+    "exclude_cross_class_duplicates": true,
+    "same_class_groups_deduplicated": 2,
+    "same_class_files_removed": 2,
+    "cross_class_groups_excluded": 1,
+    "cross_class_files_excluded": 2,
+    "total_excluded_files": 4,
+    "excluded_files": [
+      {
+        "sha256": "6784c09ff4eeec0e0ac148cdc74682f99c424ac89d85321d95161e20da9204e9",
+        "relative_path": "data/raw/flower_photos/roses/15922772266_1167a06620.jpg",
+        "label": "roses",
+        "reason": "cross_class_duplicate (roses, tulips)"
+      },
+      {
+        "sha256": "6784c09ff4eeec0e0ac148cdc74682f99c424ac89d85321d95161e20da9204e9",
+        "relative_path": "data/raw/flower_photos/tulips/15922772266_1167a06620.jpg",
+        "label": "tulips",
+        "reason": "cross_class_duplicate (roses, tulips)"
+      },
+      {
+        "sha256": "1235dc340983196227bcd84cdd1d598b97348373dc96b60871d16a63b9b30d5f",
+        "relative_path": "data/raw/flower_photos/sunflowers/15066430311_fb57fa92b0_m.jpg",
+        "label": "sunflowers",
+        "reason": "same_class_duplicate (retained data/raw/flower_photos/sunflowers/14889392928_9742aed45b_m.jpg)"
+      },
+      {
+        "sha256": "65ea2fd6f038f541bea6e28f077e666c755b81441ee6e2224191fc48f69b8d21",
+        "relative_path": "data/raw/flower_photos/sunflowers/15072973261_73e2912ef2_n.jpg",
+        "label": "sunflowers",
+        "reason": "same_class_duplicate (retained data/raw/flower_photos/sunflowers/15069459615_7e0fd61914_n.jpg)"
+      }
+    ]
+  },
+  "dimension_stats": {
+    "width_min": 143,
+    "width_max": 1024,
+    "width_median": 320.0,
+    "height_min": 159,
+    "height_max": 442,
+    "height_median": 240.0
+  }
+}

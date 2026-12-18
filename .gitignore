@@ -1,0 +1,23 @@
+# Python environments
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Raw dataset
+data/raw/
+
+# Processed dataset
+data/processed/
+
+# Secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Test and system cache
+.pytest_cache/
+.DS_Store

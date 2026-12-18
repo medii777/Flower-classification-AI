@@ -1,0 +1,113 @@
+# Configuration for:
+# Comparative Performance Analysis of Low-Pass, High-Pass, and Band-Pass Filters
+# on a CNN for Flower Image Classification
+
+project:
+  title: "Comparative Performance Analysis of Low-Pass, High-Pass, and Band-Pass Filters on a CNN for Flower Image Classification"
+  random_seed: 42
+
+paths:
+  raw_data_dir: "data/raw"
+  extracted_dir: "data/raw/flower_photos"
+  splits_manifest: "data/splits/dataset_splits.csv"
+  verification_report: "data/verification_report.json"
+  model_checkpoint: "models/best_flower_cnn.keras"
+  final_model: "models/final_flower_cnn.keras"
+  training_history: "results/training_history.csv"
+  training_summary: "results/training_summary.json"
+  results_dir: "results"
+  figures_dir: "results/figures"
+  reports_dir: "results/classification_reports"
+  xai_dir: "results/xai"
+
+dataset:
+  name: "tf_flowers"
+  download_url: "https://storage.googleapis.com/download.tensorflow.org/example_images/flower_photos.tgz"
+  archive_name: "flower_photos.tgz"
+  classes:
+    - "daisy"
+    - "dandelion"
+    - "roses"
+    - "sunflowers"
+    - "tulips"
+  image_size: [160, 160]
+  channels: 3
+  deduplicate: true
+  exclude_cross_class_duplicates: true
+  splits:
+    train_ratio: 0.70
+    val_ratio: 0.15
+    test_ratio: 0.15
+
+model:
+  architecture: "custom_cnn_from_scratch"
+  pretrained: false
+  conv_blocks:
+    - filters: 32
+      layers: 2
+      dropout: 0.15
+    - filters: 64
+      layers: 2
+      dropout: 0.20
+    - filters: 128
+      layers: 2
+      dropout: 0.25
+    - filters: 256
+      layers: 1
+      dropout: 0.30
+  dense_units: 128
+  head_dropout: 0.45
+  gradcam_target_layer: "last_conv"
+
+training:
+  batch_size: 32
+  epochs: 40
+  learning_rate: 0.001
+  early_stopping_patience: 10
+  reduce_lr_patience: 4
+  reduce_lr_factor: 0.5
+  min_lr: 1.0e-6
+  augmentation:
+    enabled: true
+    train_only: true
+    horizontal_flip: true
+    rotation_factor: 0.08
+    zoom_factor: 0.10
+
+filters:
+  # Note: At 160x160 resolution, axial Nyquist frequency is 80.0 cycles/image.
+  low_pass:
+    type: "gaussian_spatial"
+    sigma: 2.5
+    kernel_size: 0  # 0 lets OpenCV compute odd kernel size from sigma
+
+  high_pass:
+    type: "gaussian_fft"
+    # Transition-scale parameter D0 (at D = D0, H_HP(D0) = 1 - exp(-0.5) ≈ 39.3%)
+    cutoff_d0: 15.0
+    calibration_percentile: 99.5
+    alpha: 0.28639795  # Calibrated strictly on train split (99.5th pct median)
+
+  band_pass:
+    type: "gaussian_dog_fft"
+    # Gaussian scale parameters (not sharp passband walls). Peak occurs at ~15.54 cycles/image.
+    low_cutoff_d0: 6.0
+    high_cutoff_d0: 30.0
+    normalize_transfer_peak: true
+    calibration_percentile: 99.5
+    alpha: 0.37091918  # Calibrated strictly on train split (99.5th pct median)
+
+evaluation:
+  batch_size: 32
+  conditions:
+    - "original"
+    - "low_pass"
+    - "high_pass"
+    - "band_pass"
+
+xai:
+  gradcam_samples_per_class: 3
+  shap_samples_per_class: 3
+  shap_max_evals: 300
+  shap_batch_size: 32
+  shap_masker: "inpaint_telea"

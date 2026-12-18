@@ -1,0 +1,96 @@
+{
+  "architecture": "custom_cnn_from_scratch",
+  "pretrained": false,
+  "input_shape": [
+    160,
+    160,
+    3
+  ],
+  "num_classes": 5,
+  "classes": [
+    "daisy",
+    "dandelion",
+    "roses",
+    "sunflowers",
+    "tulips"
+  ],
+  "conv_blocks": [
+    {
+      "filters": 32,
+      "layers": 2,
+      "dropout": 0.15
+    },
+    {
+      "filters": 64,
+      "layers": 2,
+      "dropout": 0.2
+    },
+    {
+      "filters": 128,
+      "layers": 2,
+      "dropout": 0.25
+    },
+    {
+      "filters": 256,
+      "layers": 1,
+      "dropout": 0.3
+    }
+  ],
+  "dense_units": 128,
+  "head_dropout": 0.45,
+  "gradcam_target_layer": "last_conv",
+  "parameters": {
+    "total_params": 617829,
+    "trainable_params": 616421,
+    "non_trainable_params": 1408
+  },
+  "training_config": {
+    "seed": 42,
+    "batch_size": 32,
+    "max_epochs": 40,
+    "optimizer": "Adam",
+    "initial_learning_rate": 0.001,
+    "loss": "sparse_categorical_crossentropy",
+    "early_stopping_patience": 10,
+    "reduce_lr_patience": 4,
+    "reduce_lr_factor": 0.5,
+    "min_lr": 1e-06,
+    "augmentation": {
+      "enabled": true,
+      "train_only": true,
+      "horizontal_flip": true,
+      "rotation_factor": 0.08,
+      "zoom_factor": 0.1
+    },
+    "train_samples": 2566,
+    "val_samples": 550
+  },
+  "results": {
+    "epochs_completed": 40,
+    "resumed_from_epoch": 0,
+    "early_stopped": false,
+    "resumed_session_duration_seconds": 3226.44,
+    "training_duration_seconds": 15308.84,
+    "training_duration_formatted": "04:15:09",
+    "best_val_loss_epoch": 33,
+    "best_val_loss": 0.5476974844932556,
+    "val_accuracy_at_best_val_loss": 0.7854545712471008,
+    "best_val_accuracy_epoch": 37,
+    "best_val_accuracy": 0.7945454716682434,
+    "val_loss_at_best_val_accuracy": 0.5928686857223511,
+    "final_epoch": 40,
+    "final_train_loss": 0.45055338740348816,
+    "final_train_accuracy": 0.8367108106613159,
+    "final_val_loss": 0.6003729701042175,
+    "final_val_accuracy": 0.7818182110786438
+  },
+  "artifacts": {
+    "best_checkpoint": "models/best_flower_cnn.keras",
+    "final_model": "models/final_flower_cnn.keras",
+    "latest_checkpoint": "models/latest_flower_cnn.keras",
+    "training_history": "results/training_history.csv",
+    "training_curves": "results/figures/training_curves.png",
+    "training_summary": "results/training_summary.json"
+  },
+  "test_split_touched": false
+}

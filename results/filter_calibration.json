@@ -1,0 +1,26 @@
+{
+  "calibration_split": "train",
+  "train_images_used": 2566,
+  "val_or_test_touched": false,
+  "image_size": [
+    160,
+    160
+  ],
+  "normalization_formula": "0.5 + clip(response / (2 * alpha), -0.5, 0.5)",
+  "high_pass": {
+    "type": "gaussian_fft",
+    "cutoff_d0": 15.0,
+    "calibration_percentile": 99.5,
+    "aggregation": "median_across_train_images",
+    "alpha": 0.28639795
+  },
+  "band_pass": {
+    "type": "gaussian_dog_fft",
+    "low_cutoff_d0": 6.0,
+    "high_cutoff_d0": 30.0,
+    "normalize_transfer_peak": true,
+    "calibration_percentile": 99.5,
+    "aggregation": "median_across_train_images",
+    "alpha": 0.37091918
+  }
+}
