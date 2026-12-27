@@ -732,7 +732,8 @@ with st.container(border=True):
                 f"- **Implemented frequency filters:** Low-Pass (`cv2.GaussianBlur`, `σ = {filters_cfg['low_pass']['sigma']}`), "
                 f"High-Pass (`2D FFT Gaussian`, `D0 = {filters_cfg['high_pass']['cutoff_d0']}`, train-calibrated `α = {hp_alpha}`), "
                 f"and Band-Pass (`2D FFT DoG`, `D_low = {filters_cfg['band_pass']['low_cutoff_d0']}`, `D_high = {filters_cfg['band_pass']['high_cutoff_d0']}`, train-calibrated `α = {bp_alpha}`).\n"
-                f"- **Held-out test set status:** Preserved untouched (`550` images); batch test-set evaluation metrics are not computed or fabricated here."
+                f"- **Held-out test set status:** Evaluated separately after training and filter calibration using all `550` held-out test images.\n"
+                f"Evaluation includes accuracy, macro precision, macro recall, macro F1-score, and confusion matrices for both CNN models across all four image conditions."
             )
     if arch_tab.open:
         with arch_tab:
